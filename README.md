@@ -15,6 +15,7 @@ Open to software engineering internships, junior backend / AI systems roles and 
 - **Approach:** re-implements the relevant parts of the PostgreSQL cost model and picks the index set that maximises *read gain − write penalty* (HOT-aware) under a storage budget, using greedy, knapsack DP and local search, with index-subsumption rules.
 - **Verification:** each recommendation is replayed through the real planner with **HypoPG**, then built and timed on an isolated **shadow database** with `EXPLAIN ANALYZE`.
 - **Result:** frequency-weighted workload time **22.54 s → 39.15 ms per hour (−99.83 %)** on a 1M-order Zipf-skewed dataset; **420 automated tests** (379 .NET, 17 of them against real PostgreSQL 16 + HypoPG; 41 frontend).
+- Model predicted −92.6%, HypoPG −99.95%, measured −99.83% from a primary-key-only baseline; 3 of 15 candidates selected (117.5 MB / 256 MB).
 - `.NET 8` · `PostgreSQL 16` · `HypoPG` · `React` · `TypeScript` · `SignalR` · `Docker`
 
 #### [Project Foreman](https://github.com/berkaytuncdemir/project-foreman): fail-closed AI code-generation & verification pipeline
