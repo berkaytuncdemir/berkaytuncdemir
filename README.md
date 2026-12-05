@@ -21,7 +21,7 @@ Open to software engineering internships, junior backend / AI systems roles and 
 #### [Project Foreman](https://github.com/berkaytuncdemir/project-foreman): fail-closed AI code-generation & verification pipeline
 - **Problem:** LLM-generated code is often accepted because the model says it is safe.
 - **Approach:** a multi-agent pipeline (Foreman → Planner → Developer → SAST → BuildValidator → Security → Reviewer) behind a deterministic `PASS / FAIL / ERROR` gate: an incomplete check is an error, never a pass.
-- **Verification:** CWE-based SAST rules (CWE-89/256/798/916, authorization/IDOR), in-memory Roslyn compilation, C#↔SQL schema consistency and a bounded 2-attempt revision loop; rejected code is never written to disk.
+- **Verification:** CWE-based SAST rules (CWE-89/256/798/916, authorization/IDOR), in-memory Roslyn compilation, C#↔SQL schema consistency and a bounded 2-attempt revision loop; rejected code is never written to the output directory.
 - **Result:** **285 automated tests** (182 core, 103 application), with mutation-style checks proving each rule is actually enforced.
 - `C#` · `.NET 8` · `Roslyn` · `Local LLM (LM Studio)` · `WinForms`
 
